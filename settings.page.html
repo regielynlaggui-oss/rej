@@ -1,0 +1,57 @@
+
+
+<ion-content fullscreen>
+  <div class="bg-grid"></div>
+
+  <div class="settings-container">
+    <!-- Settings Panel -->
+    <div class="panel neon-panel">
+      <h1>App Settings</h1>
+      <p class="subtitle">Customize your experience with futuristic neon vibes.</p>
+
+      <ion-list lines="full">
+        <!-- Dark Mode -->
+        <ion-item>
+          <ion-label>
+            <h2>Dark Mode</h2>
+            <p>Toggle the dark theme.</p>
+          </ion-label>
+          <ion-toggle slot="end" [(ngModel)]="settings.darkMode" (ionChange)="updateDarkClass()"></ion-toggle>
+        </ion-item>
+
+        <!-- Auto Sync -->
+        <ion-item>
+          <ion-label>
+            <h2>Auto Sync</h2>
+            <p>Enable automatic background sync.</p>
+          </ion-label>
+          <ion-toggle slot="end" [(ngModel)]="settings.autoSync"></ion-toggle>
+        </ion-item>
+
+        <!-- Manual Link -->
+        <ion-item button (click)="openManual()">
+          <ion-label>
+            <h2>User Manual</h2>
+            <p>Open the application manual.</p>
+          </ion-label>
+          <ion-icon slot="end" name="book-outline"></ion-icon>
+        </ion-item>
+
+        <!-- Accent Color -->
+        <ion-item>
+          <ion-label position="stacked" class="custom-label">Accent Color</ion-label>
+          <div class="accent-options">
+            <button *ngFor="let color of accentColors" [style.background]="color" (click)="pickAccent(color)" class="preset" [class.selected]="settings.accent === color"></button>
+            <input type="color" [(ngModel)]="settings.accent" (input)="applyAccent(settings.accent)" class="color-picker">
+          </div>
+        </ion-item>
+
+        <!-- Actions -->
+        <ion-item lines="none" class="action-row">
+          <ion-button expand="block" (click)="saveSettings()">Save</ion-button>
+          <ion-button fill="clear" color="danger" (click)="resetDefaults()">Reset</ion-button>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

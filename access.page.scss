@@ -1,0 +1,187 @@
+.access-page {
+  --background: linear-gradient(to bottom right, #0d1b2a, #1b263b, #415a77);
+  position: relative;
+  color: #fff;
+  text-align: center;
+
+  /* Full screen flex container */
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  height: 100vh;           /* full viewport height */
+  width: 100vw;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.logo-section {
+  .logo-img {
+    width: 70px;
+    height: 70px;
+    display: block;
+    margin: 0.25rem auto;
+    object-fit: contain;
+  }
+  h1 {
+    font-family: 'Sora';
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    color: #b0c4de !important;
+    margin-top: 1px;
+  }
+  h2 {
+    font-family: 'Sora';
+    letter-spacing: 1px;
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.1;
+    color: #b0c4de;
+  }
+  p{
+    font-family: 'Poppins';
+    font-size: 25px;
+    margin-top: 35px;
+  }
+}
+
+.access-page .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  z-index: 0;
+}
+
+.access-page .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%; /* responsive for small screens */
+}
+
+/* Headings and text */
+.access-page .container h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.access-page .container p {
+  color: #b0c4de;
+  margin-bottom: 30px;
+}
+
+/* Option cards */
+.access-page .options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.access-page .option-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.access-page .option-card ion-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.access-page .option-card h2 {
+  font-family: 'Nunito Sans';
+  font-weight: 500px;
+  color: #ffffff;
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.access-page .option-card p {
+  font-family: 'Poppins';
+  margin-top: 5px;
+  font-size: 1.1rem;
+  color: #b0d9ff;
+}
+
+.access-page .option-card:hover {
+  background: rgba(218, 219, 220, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 4px 20px rgba(104, 170, 255, 0.3);
+}
+
+/* Admin/User icon colors */
+.access-page .option-card.admin ion-icon {
+  color: #ff8c42;
+}
+
+.access-page .option-card.user ion-icon {
+  color: #4da6ff;
+}
+
+
+.access-page {
+  --background: linear-gradient(to bottom right, #fdfdfd, #2b58ad, #2365b0);
+  position: relative;
+  color: #fff;
+  text-align: center;
+
+  /* Remove ion-content default padding */
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  height: 100vh;           /* full viewport height */
+  width: 100vw;
+}
+
+.access-page .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(5px);
+  z-index: 0;
+}
+
+.access-page .container {
+  position: relative;
+  z-index: 1;
+
+  /* Center container in ion-content */
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}

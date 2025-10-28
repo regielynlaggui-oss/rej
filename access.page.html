@@ -1,0 +1,25 @@
+<ion-content class="access-page">
+  <div class="overlay"></div>
+  <div class="container">
+      <div class="logo-section">
+        <img src="assets/logo (2).png" alt="CSArchive logo" class="logo-img"/>
+        <h1>CSArchive</h1>
+        <h2>Your Digital Vault.</h2>
+        <p>Choose your access</p>
+      </div>
+
+    <div class="options">
+      <div class="option-card admin" (click)="goToAdmin()">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <h2>Admin</h2>
+        <p>Access management and system tools.</p>
+      </div>
+
+      <div class="option-card user" (click)="goToUser()">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <h2>User</h2>
+        <p>Browse and share projects.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

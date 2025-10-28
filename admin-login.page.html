@@ -1,0 +1,50 @@
+<ion-content>
+  <div class="login-container">
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>Admin Login</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="loginAdmin()">
+          <div class="input-group">
+            <label>Email</label>
+            <ion-input
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              required
+              fill="outline"
+            ></ion-input>
+          </div>
+
+          <div class="input-group">
+            <label>Username</label>
+            <ion-input
+              type="text"
+              [(ngModel)]="username"
+              name="username"
+              required
+              fill="outline"
+            ></ion-input>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <ion-input
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              required
+              fill="outline"
+            ></ion-input>
+          </div>
+
+          <ion-button expand="block" type="submit" class="login-btn">
+            Login
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

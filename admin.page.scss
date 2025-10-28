@@ -1,0 +1,160 @@
+:host {
+  ion-content {
+    --background: #f2f2f2;
+    --padding-top: 0;
+  }
+}
+
+/* 🔹 Admin Dashboard Toolbar */
+ion-toolbar[color="primary"] {
+  --background: #f2f2f2 !important;
+  --ion-color-base: #f2f2f2 !important;
+  color: #000 !important;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* 🔹 Toolbar title */
+ion-toolbar[color="primary"] ion-title {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+/* 🔹 Second toolbar (segment bar) */
+ion-toolbar:not([color]) {
+  --background: #f2f2f2 !important;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 56px;
+  z-index: 9;
+}
+
+/* 🔹 Segment container */
+ion-segment {
+  background-color: #f2f2f2 !important;
+  border-radius: 8px;
+  margin: 0.5rem;
+  padding: 4px;
+}
+
+/* 🔹 Segment buttons */
+ion-segment-button {
+  --background: #ffffff !important;
+  --background-checked: #2a5298 !important;
+  --color: #000 !important;
+  --color-checked: #ffffff !important;
+  --border-radius: 6px;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* 🔹 Content spacing */
+ion-content {
+  overflow-y: auto;
+  padding-top: 70px !important; /* ⬇️ moved slightly lower */
+  padding-bottom: 20px;
+}
+
+/* 🔹 Submission cards */
+.submission-card {
+  width: 100%;
+  margin: 1.2rem 0; /* ⬇️ added small vertical breathing space */
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  ion-card-header {
+    padding: 1rem;
+
+    ion-badge {
+      margin-right: 8px;
+      padding: 8px;
+
+      &.status-badge {
+        float: right;
+      }
+    }
+
+    ion-card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    ion-card-subtitle {
+      color: var(--ion-color-medium);
+      margin: 4px 0;
+    }
+  }
+
+  ion-card-content {
+    padding: 0 1rem 1rem;
+
+    .abstract {
+      color: var(--ion-color-dark);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .files-section {
+      margin: 1rem 0;
+
+      h4 {
+        color: var(--ion-color-medium);
+        margin-bottom: 0.5rem;
+      }
+
+      ion-list {
+        background: transparent;
+      }
+
+      ion-item {
+        --background: transparent;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      justify-content: flex-end;
+    }
+  }
+}
+
+/* 🔹 Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* 🔹 Search bar */
+ion-searchbar {
+  margin-bottom: 1rem;
+  margin-top: 0.5rem; /* ⬇️ small top gap for visual balance */
+  --box-shadow: none;
+  --background: white;
+  border-radius: 8px;
+}

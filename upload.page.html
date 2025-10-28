@@ -1,0 +1,70 @@
+<ion-content class="upload-page">
+
+  <div class="upload-wrapper">
+
+    <div class="upload-container upload-card">
+
+      <h2 class="page-title">Project</h2>
+
+      <ion-item>
+        <ion-input 
+          label="Title" 
+          [(ngModel)]="project.title">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="Authors" 
+          [(ngModel)]="project.authors"> 
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="Abstract" 
+          [(ngModel)]="project.abstract">
+        </ion-input>
+      </ion-item>
+
+      <!-- Category selector: required before uploading files -->
+      <ion-item class="category-row">
+        <ion-label>Category</ion-label>
+          <ion-select [(ngModel)]="project.category" placeholder="Select Category" interface="popover">
+            <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
+          </ion-select>
+      </ion-item>
+
+
+      <div class="upload-box"
+           (drop)="onDrop($event)"
+           (dragover)="onDragOver($event)">
+        <ion-icon name="document-outline"></ion-icon>
+        <p>Drag & Drop file here</p>
+        <p class="or-text">or</p>
+        <ion-button (click)="fileInput.click()">Browse</ion-button>
+        <input #fileInput type="file" hidden (change)="onFileSelected($event)" multiple />
+
+        <!-- Uploaded Files List inside the upload box -->
+        <div *ngIf="uploadedFiles.length > 0" class="file-list">
+          <h3>Uploaded Files</h3>
+
+          <div *ngFor="let file of uploadedFiles; let i = index" class="file-item">
+            <ion-icon name="document-outline"></ion-icon>
+            <span>{{ file.name }}</span>
+            <ion-progress-bar [value]="file.progress / 100"></ion-progress-bar>
+            <ion-icon *ngIf="file.progress === 100" name="checkmark-circle-outline" color="success"></ion-icon>
+            <ion-icon *ngIf="file.progress < 100" name="close-circle-outline" color="danger" (click)="removeFile(i)"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <ion-button expand="block" color="success" (click)="saveProject()">Save</ion-button>
+        <ion-button expand="block" color="primary" (click)="shareProject()">Share</ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

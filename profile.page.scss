@@ -1,0 +1,235 @@
+/* Ensure sidebar doesn't overlap content */
+.profile-wrapper {
+  padding: 1.5rem;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #f2f2f2;
+  overflow-y: auto;
+}
+
+/* Add this if your sidebar is fixed positioned */
+ion-menu,
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  z-index: 1000;
+}
+
+/* Optional: For smoother responsiveness */
+@media (max-width: 992px) {
+  .profile-wrapper {
+    margin-left: 0; /* sidebar collapses or overlays */
+    padding: 1rem;
+  }
+}
+
+/* Profile Card */
+.profile-card {
+  margin: 1rem auto;
+  max-width: 600px;
+  text-align: center;
+  padding: 1.5rem;
+  margin-left: 3.5rem;
+}
+
+/* Title area */
+.profile-card ion-card-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 400;
+}
+
+.profile-card ion-card-title .email {
+  margin: 0.25rem 0 0 0;
+  color: #666;
+  font-size: 16px;
+  font-family: 'Poppins';
+  margin-top: 1px;
+}
+
+/* Card content */
+.profile-card ion-card-content {
+  padding-top: 1.5rem;
+}
+
+.profile-card ion-card-content ion-row ion-col .text-center {
+  text-align: center;
+}
+
+.profile-card ion-card-content ion-row ion-col .text-center h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.profile-card ion-card-content ion-row ion-col .text-center p {
+  margin: 0.5rem 0 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Settings Card */
+ion-card {
+  margin: 1rem auto;
+  max-width: 600px;
+  margin-left: 3.5rem;
+}
+
+ion-card-content{
+  margin-left: 2rem;
+}
+
+ion-card ion-list {
+  background: transparent;
+}
+
+ion-card ion-list ion-item {
+  --padding-start: 1rem;
+  --inner-padding-end: 1rem;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+ion-card ion-list ion-item ion-icon {
+  font-size: 22px;
+  margin-right: 1rem;
+}
+
+ion-card ion-list ion-item:hover {
+  --background: #f5f5f5;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 1.5rem 0 0.5rem 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .profile-wrapper {
+    margin-left: 0; /* sidebar collapses or hidden on smaller screens */
+    padding: 1rem;
+  }
+
+  .avatar-container ion-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-container .edit-avatar-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-card ion-card-title h2 {
+    margin: 0.5rem 0 0 0;
+    font-size: 27px;
+    font-weight: 700;
+    font-family: 'Monsterrat';
+    margin-bottom: 1px;
+  }
+}
+
+// Profile page styles
+
+.profile-wrapper {
+  padding: 16px;
+}
+
+.profile-card {
+  text-align: center;
+  
+  .avatar-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    
+    ion-avatar {
+      width: 120px;
+      height: 120px;
+    }
+  }
+  
+  h2 {
+    margin: 10px 0 5px;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  
+  .email {
+    color: var(--ion-color-medium);
+    margin-bottom: 20px;
+  }
+}
+
+.text-center {
+  text-align: center;
+  
+  h3 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 5px 0;
+    color: var(--ion-color-primary);
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+}
+
+.year {
+  color: var(--ion-color-medium);
+  font-size: 12px;
+}
+
+// Center the alert dialog and its content
+::ng-deep {
+  .centered-alert {
+    --width: 300px;
+    
+    .alert-wrapper {
+      text-align: center;
+      background-color: #dcdcdc ;
+    }
+    
+    .alert-head {
+      text-align: center;
+      
+      h2 {
+        text-align: center;
+      }
+    }
+    
+    .alert-button-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+      button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        
+        .alert-button-inner {
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+ion-content {
+  --background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.login-card {
+  width: 90%;
+  max-width: 380px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+
+ion-card-header {
+  text-align: center;
+  margin-top: 10px;
+}
+
+ion-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-family: 'Monsterrat';
+  color:#062c79;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #000;
+  font-family: 'Poppins';
+  font-size: 18px;
+}
+
+ion-input {
+  --background: #fff;
+  --border-color: #cfcfcf;
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  --color: #000;
+}
+
+.login-btn {
+  margin-top: 10px;
+  background-color: #0057ff;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+}

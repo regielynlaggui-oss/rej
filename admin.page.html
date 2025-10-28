@@ -1,0 +1,90 @@
+
+  <ion-toolbar>
+    <ion-title>Admin Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Logout
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="currentFilter" (ionChange)="filterSubmissions()">
+      <ion-segment-button value="pending">
+        <ion-label>Pending</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="approved">
+        <ion-label>Approved</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="denied">
+        <ion-label>Denied</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <!-- Submissions list -->
+  <ion-list>
+    <ion-item *ngFor="let submission of filteredSubmissions" class="submission-item">
+      <ion-card class="submission-card">
+        <ion-card-header>
+          <ion-card-subtitle>
+            <ion-badge color="primary">{{ submission.category }}</ion-badge>
+            <ion-badge [color]="getStatusColor(submission.status)" class="status-badge">
+              {{ submission.status }}
+            </ion-badge>
+          </ion-card-subtitle>
+          <ion-card-title>{{ submission.title }}</ion-card-title>
+          <ion-card-subtitle>By: {{ submission.authors.join(', ') }}</ion-card-subtitle>
+          <ion-card-subtitle>Submitted: {{ submission.submittedDate | date }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="abstract">{{ submission.abstract }}</p>
+          
+          <div class="files-section">
+            <h4>Attached Files:</h4>
+            <ion-list>
+              <ion-item *ngFor="let file of submission.files">
+                <ion-icon name="document-outline" slot="start"></ion-icon>
+                <ion-label>{{ file.name }}</ion-label>
+                <ion-button fill="outline" slot="end" (click)="viewFile(file)">
+                  <ion-icon name="eye-outline" slot="start"></ion-icon>
+                  View
+                </ion-button>
+              </ion-item>
+            </ion-list>
+          </div>
+
+          <div class="action-buttons" *ngIf="submission.status === 'pending'">
+            <ion-button color="success" (click)="approveSubmission(submission)">
+              <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+              Approve
+            </ion-button>
+            <ion-button color="danger" (click)="denySubmission(submission)">
+              <ion-icon name="close-outline" slot="start"></ion-icon>
+              Deny
+            </ion-button>
+          </div>
+
+          <ion-item *ngIf="submission.status !== 'pending'" lines="none">
+            <ion-label>
+              <p><strong>Review Date:</strong> {{ submission.reviewDate | date }}</p>
+              <p><strong>Reviewed By:</strong> {{ submission.reviewedBy }}</p>
+              <p *ngIf="submission.comment"><strong>Comment:</strong> {{ submission.comment }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+    </ion-item>
+  </ion-list>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="filteredSubmissions.length === 0">
+    <ion-icon name="documents-outline" size="large"></ion-icon>
+    <h2>No submissions found</h2>
+    <p>There are no submissions matching your current filter</p>
+  </div>
+</ion-content>

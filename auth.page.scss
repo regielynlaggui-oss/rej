@@ -1,0 +1,94 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --background: #f2f2f2;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  ion-text{
+    font-family: 'Inter';
+    font-size: 18px;
+  }
+}
+h1 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  font-family: 'Monsterrat';
+}
+
+.input-item {
+  --background: #fff;
+  --border-color: #cfcfcf;
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  --color: #000;
+}
+
+ion-input {
+  color: #000;
+  font-family: 'Poppins';
+  font-size: 18px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Nunito Sans';
+  font-family: 18px;
+}
+
+.forgot-password ion-text:hover {
+  text-decoration: underline;
+}
+
+ion-button {
+  margin-top: 0.5rem;
+  font-family: 'Poppins';
+  font-size: 18px;
+}
+
+.switch-mode {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Remove Ionic default padding */
+ion-content.auth-page {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+/* Full-height flex container */
+.auth-page .auth-container-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  width: 90%;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+/* Actual form container */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 16px;
+  box-sizing: border-box;
+}

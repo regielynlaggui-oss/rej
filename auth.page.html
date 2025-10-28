@@ -1,0 +1,67 @@
+<ion-header translucent="true">
+</ion-header>
+
+<ion-content [fullscreen]="true" class="auth-page">
+  <div class="auth-container-wrapper">
+    <div class="auth-container">
+      <ion-text color="primary">
+        <h1>{{ isLogin ? 'Welcome Back!' : 'Join Us!' }}</h1>
+      </ion-text>
+
+      <!-- LOGIN FORM -->
+      <form *ngIf="isLogin" (ngSubmit)="onLogin()" [formGroup]="loginForm" novalidate>
+        <ion-item class="input-item">
+          <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="email" placeholder="Email" type="email" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="password" placeholder="Password" type="password" required></ion-input>
+        </ion-item>
+
+        <div class="forgot-password">
+          <ion-text color="primary" (click)="onForgotPassword()">Forgot Password?</ion-text>
+        </div>
+
+        <ion-button expand="block" shape="round" color="primary" type="submit">Sign In</ion-button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form *ngIf="!isLogin" (ngSubmit)="onSignup()" [formGroup]="signupForm" novalidate>
+        <ion-item class="input-item">
+          <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="name" placeholder="Full Name" type="text" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="email" placeholder="Email" type="email" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="password" placeholder="Password" type="password" required></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+          <ion-input formControlName="confirmPassword" placeholder="Confirm Password" type="password" required></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" shape="round" color="success" type="submit">Create Account</ion-button>
+      </form>
+
+      <div class="switch-mode">
+        <ion-text color="medium">
+          <p>
+            {{ isLogin ? "Don't have an account?" : 'Already have one?' }}
+            <ion-text color="primary" (click)="toggleAuthMode()">
+              <strong>{{ isLogin ? 'Sign Up' : 'Sign In' }}</strong>
+            </ion-text>
+          </p>
+        </ion-text>
+      </div>
+    </div>
+  </div>
+</ion-content>
